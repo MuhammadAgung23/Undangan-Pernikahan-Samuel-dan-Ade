@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Samuel & IStri Weding</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="countdown/themes/default.css" />
+    <script src="countdown/simplyCountdown.umd.js"></script>
+
+    <!-- icon -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- lightbox -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+  </head>
+  <body>
+
+    <!-- <section class="hero w-100 h-100 p-3 mx-auto text-center d-flex justify-content-center
+align-items-center text-white">
+        <main>
+            <h4>Kepada Bapak/Ibu/Saudara/i,</h4>
+            <h1>Samuel Morse Ginting  & Ade Bregita Anastasia Silaban  </h1>
+            <p> Akan Melangsungkan resepsi pernikahan dalam: </p>
+
+            <div id="countdown-nikah" class="simply-countdown simply-countdown-default"></div>
+
+            <a href="#home" class="btn btn-lg mt-4" onclick="enableScroll()">Lihat Undangan</a>
+
+        </main>
+    </section> -->
+
+    <section class="hero w-100 h-100 p-3 mx-auto text-center d-flex justify-content-center
+align-items-center text-white">
+        <main>
+            <h4>Kepada 
+              <span id="nama_tamu_undangan"></span>
+            </h4>
+            
+            <!-- <h2 id="nama_tamu_undangan" class="mb-3">Tamu Undangan</h2>  -->
+            <h1>Samuel Morse Ginting & Ade Bregita Anastasia Silaban</h1>
+            
+            <p> Akan Melangsungkan resepsi pernikahan dalam: </p>
+
+            <div id="countdown-nikah" class="simply-countdown simply-countdown-default"></div>
+
+            <a href="#home" class="btn btn-lg mt-4" onclick="bukaUndangan()">Lihat Undangan</a>
+        </main>
+    </section>
+ 
+    <nav class="navbar navbar-expand-md bg-transparant sticky-top  mynavbar">
+      <div class="container">
+        <a class="navbar-brand" href="#">SA Wedding</a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">SA Weding</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <div class="navbar-nav ms-auto">
+              <a class="nav-link " href="#home">Home</a>
+              <a class="nav-link" href="#info">Info</a>
+              <a class="nav-link" href="#story">Story</a>
+              <a class="nav-link" href="#gallery">Gallery</a>
+              <a class="nav-link" href="#rsvp">RSVP</a>
+              <a class="nav-link" href="#gifts">Gifts</a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- <section id="home" class="home">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-8 text-center">
+            <h2>Acara Pernikahan</h2>
+            <h3>Diselenggarakan pada 29 Desember 2025 di Tapanuli Tengah, Sumatera Utara.</h3>
+            <p>Oleh karena itu, dengan segala hormat, kami bermaksud untuk mengundang Bapak/Ibu, Saudara/i, untuk hadir pada acara kami.</p>
+          </div>
+        </div>
+        
+        <div class="row couple">
+          
+          <div class="col-lg-6">
+            <div class="row">
+              <div class="col-8 text-end">
+                <h3>Samuel Ginting</h3>
+                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aut facere magnam, nisi nobis ipsum ad nulla a numquam? Eligendi in fugit eveniet corporis fuga labore accusantium saepe eos cum quam?</p>
+                <p>Putra dari Bpk. Ardin Ginting <br> dan <br> Ibu Sennauli Lingga </p>
+              </div>
+              <div class="col-4">
+                <img src="img/pria.png" alt="Samuel Ginting" class="img-responsive rounded-circle">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="row">
+              <div class="col-4">
+                <img src="img/wanita.png" alt="Ade Bregita Anastasia Silaban" class="img-responsive rounded-circle">
+              </div>
+              <div class="col-8">
+                <h3>Ade Bregita Anastasia Silaban</h3>
+                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aut facere magnam, nisi nobis ipsum ad nulla a numquam? Eligendi in fugit eveniet corporis fuga labore accusantium saepe eos cum quam?</p>
+                <p>Putra dari Bpk. Gulman Silaban <br> dan <br> Ibu Magdalena Hutagalung</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+<!-- tes home awal -->
+<section id="home" class="home">
+    <div class="container">
+        <div class="row justify-content-center animate-up">
+            <div class="col-md-8 text-center">
+                <h2>Acara Pernikahan</h2>
+                <h3>Diselenggarakan pada 29 Desember 2025 di Tapanuli Tengah, Sumatera Utara.</h3>
+                <p>Oleh karena itu, dengan segala hormat, kami bermaksud untuk mengundang Bapak/Ibu, Saudara/i, untuk hadir pada acara kami.</p>
+            </div>
+        </div>
+        
+        <div class="row couple">
+          
+            <div class="col-lg-6">
+                <div class="row">
+                    <div class="col-8 text-end">
+                        
+                        <h3 class="couple-nickname">Samuel</h3> 
+                        
+                        <p class="full-name-couple">Samuel Ginting</p>
+                        <div class="short-divider-couple ms-auto me-0 my-2"></div> 
+                        
+                        <p class="parent-info-couple">Putra dari Bpk. Ardin Ginting <br> dan <br> Ibu Sennauli Lingga </p>
+                        
+                        <a href="https://www.instagram.com/morse_0510?igsh=YjExb3dhZG41Z2Z3q" target="_blank" class="instagram-icon-couple"><i class="bi bi-instagram"></i></a>
+                    </div>
+                    <div class="col-4">
+                        <img src="img/pria.png" alt="Samuel Ginting" class="img-responsive rounded-circle">
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="row">
+                    <div class="col-4">
+                        <img src="img/wanita.png" alt="Ade Bregita Anastasia Silaban" class="img-responsive rounded-circle">
+                    </div>
+                    <div class="col-8 text-start">
+                        
+                        <h3 class="couple-nickname">Ade</h3>
+                        
+                        <p class="full-name-couple">Ade Bregita Anastasia Silaban</p>
+                        <div class="short-divider-couple me-auto ms-0 my-2"></div> 
+                        
+                        <p class="parent-info-couple">Putri dari Bpk. Gulman Silaban <br> dan <br> Ibu Magdalena Hutagalung</p>
+                        
+                        <a href="https://www.instagram.com/adee_bregita?igsh=MWdlaHg0eGtkbjY5bw%3D%3D&utm_source=qr" target="_blank" class="instagram-icon-couple"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- tes home akhir -->
+
+
+    <section id="info" class="info">
+
+      <div class="container">
+        <div class="row justify-content-center animate-up">
+          <div class="col-md-8 col-10 text-center">
+            <h2>Informasi Acara </h2>
+            <p class="alamat">Alamat: Kasi Paroki St. Gabriel, Mela II, <br> Kec. Tapian Nauli, Kabupaten Tapanuli Tengah</p>
+
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4823.936024649015!2d98.7625848!3d1.7649133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x302ef50024d5daf9%3A0xbf377795b6a029b3!2sKasi%20Paroki%20St.%20Gabriel!5e1!3m2!1sid!2sid!4v1765714149763!5m2!1sid!2sid" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+            <a href="https://maps.app.goo.gl/Zosk3D6iT4Ksn3vw6" target="_blank" class="btn btn-light btn-sm my-3">Klik untuk membuaka Maps</a>
+            <p class="description">Diharapkan untuk tidak salah alamat dan tanggal. Manakala tiba di tujuan namun tidak ada tanda-tanda dilangsungkan pernikahan, boleh jadi anda salah jadwal, atau salah tempat</p>
+        </div>
+      </div>
+
+      <div class="row justify-content-center mt-4">
+        <div class="col-md-5 col-10">
+
+          <!-- <div class="card text-center text-bg-light mb-5">
+            <div class="card-header">
+              Pemberkatan Nikah
+            </div>
+            <div class="card-body">
+              
+              <div class="row justify-content-center">
+                <div class="col-md-6">
+                  <i class="bi bi-clock d-block"></i>
+                  <span>08.00 - Selesai</span>
+                </div>
+
+                <div class="col-md-6">
+                  <i class="bi bi-calendar3 d-block"></i>
+                  <span>Senin, 29 Desember 2025</span>
+                </div>
+              </div>
+
+            </div>
+            <div class="card-footer">
+              Saat Pemberkatan Nikah diharapkan untuk kondusif dan menjaga kehidmatan dan kekhusyuan seluruh prosesi
+            </div>
+          </div> -->
+
+
+          <div class="card text-center text-bg-light">
+            <div class="card-header">
+              Acara
+            </div>
+            <div class="card-body">
+              
+              <div class="row justify-content-center">
+                <div class="col-md-6">
+                  <i class="bi bi-clock d-block"></i>
+                  <span>08.00 - Selesai</span>
+                </div>
+
+                <div class="col-md-6">
+                  <i class="bi bi-calendar3 d-block"></i>
+                  <span>Senin, 29 Desember 2025</span>
+                </div>
+              </div>
+
+            </div>
+            <div class="card-footer">
+              Saat Pemberkatan Nikah diharapkan untuk kondusif dan menjaga kehidmatan dan kekhusyuan seluruh prosesi
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="story">
+
+      <div class="container">
+        <div class="row justify-content-center animate-up">
+          <div class="col-md-8 col-10 text-center">
+              <span>Bagaimana cinta kami bersemi</span>
+              <h2>Cerita Kami</h2>
+              <p>Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.
+              <br>Matius 19:6</p>
+            
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <ul class="timeline">
+              <li>
+                <div class="timeline-image" style="background-image: url(img/foto1.jpeg);"></div>
+                  <div class="timeline-panel">
+                    <div class="timeline-heading">
+                      <h3>Pertama Bertemu </h3>
+                    <span>1 juni 2020</span>
+                    </div>
+                    <div class="timeline-body">
+                      <p>Awal perjumpaan kami terjadi secara tidak terduga, di area tempat kerja yang menjadi rutinitas harian. Awalnya, kami hanya sebatas rekan kerja biasa, saling membantu dalam tugas. Namun, interaksi yang intens dan canda tawa sehari-hari perlahan memicu rasa yang berbeda. Dari sekadar berkenalan, kami mulai menjalani masa pendekatan sebagai teman, sering bertukar pikiran, dan berbagi cerita hingga larut malam.</p>
+                    </div>
+
+                  </div>     
+              </li>
+
+              <li class="timeline-inverted">
+                <div class="timeline-image" style="background-image: url(img/foto2.jpeg);"></div>
+                  <div class="timeline-panel">
+                    <div class="timeline-heading">
+                      <h3>Mulai Serius </h3>
+                    <span>1 Agustus 2022</span>
+                    </div>
+                    <div class="timeline-body">
+                      <p>Pendekatan pertemanan yang kami jalani membuat kami sadar bahwa ada koneksi yang lebih dalam di antara kami. Kami mulai sering menghabiskan waktu bersama di luar pekerjaan—mulai dari makan siang hingga hangout sepulang kerja. Tak butuh waktu lama bagi kami untuk menyadari bahwa hubungan ini perlu dibawa ke tahap yang lebih serius. Kami berdua membuat komitmen tulus untuk saling percaya, mendukung, dan melangkah bersama dalam sebuah hubungan yang serius.</p>
+                    </div>
+
+                  </div>     
+              </li>
+
+              <li>
+                <div class="timeline-image" style="background-image: url(img/foto3.jpeg);"></div>
+                  <div class="timeline-panel">
+                    <div class="timeline-heading">
+                      <h3>Pernikahan </h3>
+                    <span>29 Desember 2025</span>
+                    </div>
+                    <div class="timeline-body">
+                      <p>Setelah melalui masa hubungan serius yang didasari komitmen kuat dan rasa saling percaya, kami yakin bahwa inilah saatnya untuk melanjutkan ke jenjang yang lebih tinggi. Diiringi restu dari kedua keluarga, kami memutuskan untuk mengikat janji suci dalam acara pernikahan. Impian untuk membangun keluarga kecil yang dipersatukan oleh cinta dan iman.</p>
+                    </div>
+
+                  </div>     
+              </li>
+
+              
+
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <section id="gallery" class="gallery">
+      <div class="container">
+        <div class="row justify-content-center animate-up">
+          <div class="col-md-8 col-10 text-center">
+            <span>Memori Kisah Kami </span>
+            <h2>Gallery Foto</h2>
+            <p>Segala sesuatu dijadikan-Nya indah pada waktunya, bahkan ditanam-Nya kekekalan dalam hati mereka. (Pengkhotbah 3:11). Kami bersyukur atas anugerah yang menjadikan perjalanan ini begitu indah di mata kami.</p>
+          </div>
+        </div>
+
+        <div class="row row-cols-lg-4 row-cols-md-3 row-cols-sm-2 row-cols-1 g-3 justify-content-center">
+          
+          <div class="col">
+            <a href="img/gallery/1.png" data-lightbox="wedding-gallery" data-title="Foto Prewedding 1">
+              <img src="img/gallery/thumbnail/1.png" alt="Samuel & Ade 1" class="img-fluid rounded gallery-img">
+            </a>
+          </div>
+
+          <div class="col">
+            <a href="img/gallery/2.png" data-lightbox="wedding-gallery" data-title="Momen Bahagia">
+              <img src="img/gallery/thumbnail/2.png" alt="Samuel & Ade 2" class="img-fluid rounded gallery-img">
+            </a>
+          </div>
+
+          <div class="col">
+            <a href="img/gallery/3.png" data-lightbox="wedding-gallery" data-title="Samuel & Ade">
+              <img src="img/gallery/thumbnail/3.png" alt="Samuel & Ade 3" class="img-fluid rounded gallery-img">
+            </a>
+          </div>
+          
+          <div class="col">
+            <a href="img/gallery/4.png" data-lightbox="wedding-gallery" data-title="Samuel & Ade">
+              <img src="img/gallery/thumbnail/4.png" alt="Samuel & Ade 4" class="img-fluid rounded gallery-img">
+            </a>
+          </div>
+
+          <div class="col">
+            <a href="img/gallery/5.png" data-lightbox="wedding-gallery" data-title="Samuel & Ade">
+              <img src="img/gallery/thumbnail/5.png" alt="Samuel & Ade 5" class="img-fluid rounded gallery-img">
+            </a>
+          </div>
+
+          <div class="col">
+            <a href="img/gallery/6.png" data-lightbox="wedding-gallery" data-title="Samuel & Ade">
+              <img src="img/gallery/thumbnail/6.png" alt="Samuel & Ade 6" class="img-fluid rounded gallery-img">
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="rsvp" class="rsvp">
+      <div class="container">
+        <div class="row justify-content-center animate-up">
+          <div class="col-md-8 col-10 text-center">
+            <h2>Konfirmasi kehadiran</h2>
+            <p>Isi form dibawah ini untuk melakukan konfirmasi kehadiran </p>
+          </div>
+        </div>
+      </div>
+
+      <form class="row row-cols-md-auto g-3 align-items-center justify-content-center"
+        method="POST" 
+        action="https://script.google.com/macros/s/AKfycbzcXM0AEkEomiW1M2XDKKg5MBzZC8lbrLAl6Q-pHlN5U6HOnCC53iqlpvTAStkynpU0yA/exec"
+        id="my-form">
+        <div class="col-12">
+          <div class="mb-3">
+            <label for="nama" class="form-label">Nama</label>
+            <input type="text" class="form-control" id="nama" name="nama">
+          </div>
+        </div>
+
+         <div class="col-12">
+          <div class="mb-3">
+            <label for="jumlah" class="form-label">Jumlah</label>
+            <input type="number" class="form-control" id="jumlah" name="jumlah" min="1" max="6" lenght="1" value="1">
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="mb-3">
+            <label for="status" class="form-label">Konfirmasi</label>
+            <select name="status" id="status" class="form-select">
+              <option selected>Pilih Salah Satu </option>
+              <option value="Hadir">Hadir</option>
+              <option value="Tidak Hadir">Tidak Hadir</option>
+            </select>
+          </div>
+        </div>
+
+          <div class="col-12" style="margin-top: 35px;">
+            <button class="btn btn-primary ">Kirim</button>
+
+          </div>
+        
+
+      </form>
+
+      <div class="row justify-content-center mt-5 ">
+        <div class="col-md-6">
+          <div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://sa-weding.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="gifts" class="gifts" >
+        <div class="container">
+          <div class="row justify-content-center animate-up">
+            <div class="col-md-8 col-10 text-center">
+              <span>Ungkapan Tanda Kasih</span>
+              <h2>Kirim Hadiah</h2>
+              <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+            </div>
+          </div>
+
+          <div class="row justify-content-center text-center">
+            <div class="col-md-6">
+              <ul class="list-group">
+                <li class="list-group-item">
+                  <div class=" fw-bold">BRI</div>
+                  033101094122508 - Ade Bregita Anastasia Silaban
+                </li>            
+              </ul>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col text-center">
+            <small class="block">&copy; 2025 SA Wedding. All Right Reserved.</small>
+            <small class="block">Design by <a href="https://instagram.com/mhmmd.agng">@mhmmd.agng</a><small>
+
+              <ul class="mt-3">
+                <li>
+                  <a href="#"><i class="bi bi-instagram"></i></a>
+                </li>
+
+                <li>
+                  <a href="#"><i class="bi bi-youtube"></i></a>
+                </li>
+
+                <li>
+                  <a href="#"><i class="bi bi-twitter"></i></a>
+                </li>
+
+                <li>
+                  <a href="#"><i class="bi bi-facebook"></i></a>
+                </li>
+
+                <li>
+                  <a href="#"><i class="bi bi-tiktok"></i></a>
+                </li>
+              </ul>
+
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div id="audio-container">
+      <audio id="song" autoplay loop>
+        <source src="audio/lagu.mp3" type="audio/mp3">
+      </audio>
+
+      <div class="audio-icon-wrapper" style="display: none;">
+        <i class="bi bi-disc"></i>
+      </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <script>
+  // TANGGAL TARGET: 29 Desember 2025, Pukul 10:00 Pagi
+  // Format: (Tahun, Bulan-1, Hari, Jam, Menit, Detik)
+  // Desember = Bulan ke-11 (12 - 1)
+  const TANGGAL_TARGET = new Date(2025, 11, 29, 10, 0, 0); 
+  
+  simplyCountdown('#countdown-nikah', {
+    // ... pengaturan lainnya ...
+    year: TANGGAL_TARGET.getFullYear(), 
+    month: TANGGAL_TARGET.getMonth() + 1, // +1 agar simplementCountdown membaca 12
+    day: TANGGAL_TARGET.getDate(),
+    hours: TANGGAL_TARGET.getHours(),
+    minutes: TANGGAL_TARGET.getMinutes(),
+    // ...
+  });
+    </script>
+
+    <script> 
+      const stickyTop = document.querySelector('.sticky-top');
+      const offcanvas = document.querySelector('.offcanvas');
+
+      offcanvas.addEventListener('show.bs.offcanvas', function () {
+        stickyTop.style.overflow = 'visible'
+      });
+
+      offcanvas.addEventListener('hidden.bs.offcanvas', function () {
+        stickyTop.style.overflow = 'hidden'
+      });
+
+
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox-plus-jquery.min.js"></script>
+
+
+    <script>
+    const rootElement = document.querySelector(":root");
+    const audioIconWrapper = document.querySelector('.audio-icon-wrapper');
+    const audioIcon = document.querySelector('.audio-icon-wrapper i'); 
+    const song = document.querySelector('#song');
+    let isPlaying = false; 
+
+    // **Fungsi Pencegah Sentuhan (Touchmove)**
+    // Ini sangat penting untuk mencegah scroll di perangkat seluler/iOS
+    function preventTouchMove(event) {
+        event.preventDefault();
+    }
+
+    // Fungsi untuk mengunci scroll
+    function disableScroll() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
+
+        // Metode 1: Mengunci posisi scroll (tradisional)
+        window.onscroll = function() {
+            window.scrollTo(scrollTop, scrollLeft);
+        };
+        rootElement.style.scrollBehavior = 'auto';
+
+        // Metode 2: Penguncian CSS
+        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden'; 
+        
+        // **Metode 3: Pencegahan Sentuhan (Paling Ampuh di Mobile)**
+        document.addEventListener('touchmove', preventTouchMove, { passive: false });
+    }
+
+    // Fungsi untuk mengaktifkan scroll dan memutar audio
+    function enableScroll() {
+        // Metode 1: Mengaktifkan kembali scroll tradisional
+        window.onscroll = function() {}; 
+        rootElement.style.scrollBehavior = 'smooth';
+        
+        // Metode 2: Mengaktifkan kembali CSS
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
+        
+        // **Metode 3: Hapus Pencegahan Sentuhan**
+        document.removeEventListener('touchmove', preventTouchMove);
+        
+        // Simpan status di memori browser
+        localStorage.setItem('sudah_buka', 'true');
+        
+        // --- LOGIKA PLAY AUDIO ---
+        if (!isPlaying) { 
+            playAudio();
+            isPlaying = true; 
+        }
+    }
+
+    // Fungsi untuk memutar audio (Logika tetap sama)
+    function playAudio() {
+        song.volume = 0.9;
+        
+        if(audioIconWrapper) {
+            audioIconWrapper.style.display ='flex';
+        }
+        
+        song.play().then(() => {
+            audioIcon.classList.remove('bi-pause-circle');
+            audioIcon.classList.add('bi-disc');
+            audioIconWrapper.classList.add('rotate');
+        }).catch(error => {
+            console.error("Autoplay diblokir:", error);
+            audioIcon.classList.remove('bi-disc');
+            audioIcon.classList.add('bi-pause-circle');
+            audioIconWrapper.classList.remove('rotate');
+        });
+    }
+
+    // Fungsi untuk membuka undangan (dipanggil saat tombol/cover diklik)
+    function bukaUndangan() {
+        enableScroll(); 
+        // Jangan lupa sembunyikan cover Anda di sini
+        // document.getElementById('cover').style.display = 'none'; 
+    }
+
+    // --- Penanganan Event Icon Audio (Logika tetap sama) ---
+    if (audioIconWrapper) {
+        audioIconWrapper.addEventListener('click', function() {
+            if (isPlaying) { 
+                song.pause();
+                isPlaying = false;
+                audioIcon.classList.remove('bi-disc');
+                audioIcon.classList.add('bi-pause-circle');
+                audioIconWrapper.classList.remove('rotate');
+            } else {
+                song.play();
+                isPlaying = true;
+                audioIcon.classList.remove('bi-pause-circle');
+                audioIcon.classList.add('bi-disc');
+                audioIconWrapper.classList.add('rotate');
+            }
+        });
+    }
+
+
+    // --- LOGIKA UTAMA SAAT HALAMAN DIMUAT ---
+
+    if (localStorage.getItem('sudah_buka') === 'true') {
+        // Sudah pernah buka: Aktifkan scroll (enableScroll tidak dipanggil penuh, hanya logika di bawah)
+        window.onscroll = function() {}; 
+        rootElement.style.scrollBehavior = 'smooth';
+        document.body.style.overflow = ''; // Pastikan tidak ada overflow:hidden
+        document.documentElement.style.overflow = '';
+        document.removeEventListener('touchmove', preventTouchMove); // Hapus pencegahan touch
+
+        // Tampilkan ikon dan set status Play/Pause
+        if(audioIconWrapper) {
+            audioIconWrapper.style.display ='flex';
+        }
+        audioIcon.classList.remove('bi-disc');
+        audioIcon.classList.add('bi-pause-circle');
+        audioIconWrapper.classList.remove('rotate');
+        
+    } else {
+        // Belum pernah buka: Kunci scroll
+        disableScroll();
+        window.scrollTo(0, 0); 
+    }
+</script>
+
+    <script>
+      window.addEventListener("load", function() {
+        const form = document.getElementById('my-form');
+        form.addEventListener("submit", function(e) {
+          e.preventDefault();
+          const data = new FormData(form);
+          const action = e.target.action;
+          fetch(action, {
+            method: 'POST',
+            body: data,
+          })
+          .then(() => {
+            alert("Konfirmasi kehadiran terkirim!");
+          })
+        });
+      });
+    </script>
+
+    <!-- <script>
+    
+
+    function getGuestNameFromUrl() {
+        // ID yang ditarget kini adalah 'nama_tamu_undangan'
+        const namaTamuElement = document.getElementById('nama_tamu_undangan'); 
+        
+        if (!namaTamuElement) {
+            // Jika elemen tidak ditemukan, hentikan fungsi
+            return;
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        let guestName = urlParams.get('to'); 
+        
+        if (guestName) {
+            guestName = guestName.replace(/\+/g, ' ');
+            
+            // Mengganti konten <h2> dengan nama tamu dari URL
+            namaTamuElement.textContent = guestName;
+        } else {
+            // Jika tidak ada parameter 'to', sembunyikan atau biarkan default
+            // Kita biarkan "Tamu Undangan" sesuai default di HTML
+            // Atau jika Anda ingin menyembunyikannya:
+            // namaTamuElement.style.display = 'none';
+        }
+    }
+
+    // Panggil fungsi ini saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', getGuestNameFromUrl);
+    
+    // ... (Lanjutkan dengan kode logika utama saat halaman dimuat) ...
+</script> -->
+  
+    <script>
+    const urlParams = new URLSearchParams(window.location.search);
+
+    const nama = urlParams.get('n') || '';
+
+    const pronoun = urlParams.get('p') || 'Bapak/Ibu/Saudara/i';
+
+    const namaContainer = document.querySelector('.hero h4 span');
+
+    namaContainer.innerText = `${pronoun} ${nama},`.replace(/ ,$/,',');
+
+    document.querySelector('#nama').value = nama; 
+</script>
+
+<script>
+    // FUNGSI ANIMASI ON SCROLL
+    function isElementInViewport(el) {
+        const rect = el.getBoundingClientRect();
+        return (
+            rect.top >= 0 &&
+            rect.left >= 0 &&
+            rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+            rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+        );
+    }
+
+    function checkAnimation() {
+        const elements = document.querySelectorAll('.animate-up');
+        elements.forEach((el) => {
+            // Kita kasih sedikit margin agar elemen ter-trigger sebelum sepenuhnya terlihat
+            // window.innerHeight * 0.8 berarti 80% dari viewport
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.8) {
+                el.classList.add('show');
+            }
+        });
+    }
+
+    // Panggil saat scroll dan saat halaman dimuat
+    window.addEventListener('scroll', checkAnimation);
+    
+    // Panggil saat DOMContentLoaded untuk elemen yang sudah terlihat saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', checkAnimation);
+</script>
+
+</body>
+</html>
